@@ -1,5 +1,2 @@
-
-
-
-from fastapi import FastAPI app = FastAPI() @app.get("/") def read_root(): return {"message": "Hello World"}
-  from fastapi import APIRouter router = APIRouter(prefix="/items", tags=["items"], responses={404: {"description": "Not found"}},) @router.get("/") async def read_items(): return [{"item_id": "Foo"}, {"item_id": "Bar"}] @router.get("/{item_id}") async def read_item(item_id: str): return {"item_id": item_id, "name": "Sample Item"}
+from fastapi import FastAPI
+APIRouter\n\napp = FastAPI(title="My FastAPI App", version="1.0.0")\n\nrouter = APIRouter(prefix="/items", tags=["items"])\n\n@router.get(" /")\nasync def get_items():\n return [{"item_id": 1, "name": "Item One"}, {"item_id": 2, "name": "Item Two"}]\n\n@router.post("/")\nasync def create_item(name: str):\n return {"message": f"Item '{name}' created successfully!"}\n\napp.include _router(router)\n\n@app.get(" /")\nasync def root():\n return {"message": "Welcome to FastAPI with APIRouter!"}

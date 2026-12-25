@@ -1,4 +1,7 @@
-fast api
-uvikon
-salary
-psql
+fastapi
+
+uvicorn
+
+sqlalchemy
+
+psycopg2-binary
